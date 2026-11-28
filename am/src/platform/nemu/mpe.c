@@ -1,5 +1,4 @@
 #include <am.h>
-#include <stdatomic.h>
 #include <klib-macros.h>
 
 bool mpe_init(void (*entry)()) {
@@ -16,5 +15,5 @@ int cpu_current() {
 }
 
 int atomic_xchg(int *addr, int newval) {
-  return atomic_exchange(addr, newval);
+  return __atomic_exchange_n(addr, newval, __ATOMIC_SEQ_CST);
 }

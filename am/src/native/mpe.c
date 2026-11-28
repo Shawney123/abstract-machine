@@ -1,4 +1,3 @@
-#include <stdatomic.h>
 #include "platform.h"
 
 int __am_mpe_init = 0;
@@ -47,5 +46,5 @@ int cpu_current() {
 }
 
 int atomic_xchg(int *addr, int newval) {
-  return atomic_exchange((int *)addr, newval);
+  return __atomic_exchange_n(addr, newval, __ATOMIC_SEQ_CST);
 }
