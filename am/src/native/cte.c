@@ -183,6 +183,9 @@ Context* kcontext(Area kstack, void (*entry)(void *), void *arg) {
 }
 
 void yield() {
+  // Keep native device-only interrupt tests responsive without a rendering loop.
+  void __am_input_poll();
+  __am_input_poll();
   raise(SIGUSR2);
 }
 
